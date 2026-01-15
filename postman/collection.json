@@ -1,0 +1,327 @@
+{
+  "info": {
+    "name": "Inventory Management System",
+    "_postman_id": "inventory-mgmt-2025",
+    "description": "API collection for Inventory Management System with FIFO/FEFO/BATCH strategies",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Business Config",
+      "item": [
+        {
+          "name": "Set FIFO Mode",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"out_mode\": \"FIFO\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/business/{{business_id_a}}/inventory-config",
+              "host": ["{{base_url}}"],
+              "path": ["business", "{{business_id_a}}", "inventory-config"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Set FEFO Mode",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"out_mode\": \"FEFO\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/business/{{business_id_b}}/inventory-config",
+              "host": ["{{base_url}}"],
+              "path": ["business", "{{business_id_b}}", "inventory-config"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Set BATCH Mode",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"out_mode\": \"BATCH\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/business/{{business_id_c}}/inventory-config",
+              "host": ["{{base_url}}"],
+              "path": ["business", "{{business_id_c}}", "inventory-config"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Business Details",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/business/{{business_id_a}}",
+              "host": ["{{base_url}}"],
+              "path": ["business", "{{business_id_a}}"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Inventory",
+      "item": [
+        {
+          "name": "Add Inventory - No Expiry",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"business_id\": \"{{business_id_a}}\",\n  \"product_id\": \"{{product_id_a}}\",\n  \"batch_no\": \"BATCH-NEW-01\",\n  \"quantity\": 50,\n  \"purchase_date\": \"2025-01-13\",\n  \"cost_price\": 120.00\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/inventory/inward",
+              "host": ["{{base_url}}"],
+              "path": ["inventory", "inward"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Add Inventory - With Expiry",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"business_id\": \"{{business_id_b}}\",\n  \"product_id\": \"{{product_id_c}}\",\n  \"batch_no\": \"BATCH-PERISHABLE-01\",\n  \"quantity\": 30,\n  \"purchase_date\": \"2025-01-13\",\n  \"expiry_date\": \"2025-04-30\",\n  \"cost_price\": 95.00\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/inventory/inward",
+              "host": ["{{base_url}}"],
+              "path": ["inventory", "inward"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Stock Summary",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/inventory/summary?business_id={{business_id_a}}&product_id={{product_id_a}}",
+              "host": ["{{base_url}}"],
+              "path": ["inventory", "summary"],
+              "query": [
+                {
+                  "key": "business_id",
+                  "value": "{{business_id_a}}"
+                },
+                {
+                  "key": "product_id",
+                  "value": "{{product_id_a}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Sales",
+      "item": [
+        {
+          "name": "Create Sale - FIFO Mode",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"business_id\": \"{{business_id_a}}\",\n  \"product_id\": \"{{product_id_a}}\",\n  \"quantity\": 15\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/sales",
+              "host": ["{{base_url}}"],
+              "path": ["sales"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Sale - FEFO Mode",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"business_id\": \"{{business_id_b}}\",\n  \"product_id\": \"{{product_id_c}}\",\n  \"quantity\": 12\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/sales",
+              "host": ["{{base_url}}"],
+              "path": ["sales"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Sale - BATCH Mode",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"business_id\": \"{{business_id_c}}\",\n  \"product_id\": \"{{product_id_b}}\",\n  \"quantity\": 10,\n  \"batch_no\": \"BATCH-SPECIFIC-01\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/sales",
+              "host": ["{{base_url}}"],
+              "path": ["sales"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Sale - Insufficient Stock (Error Test)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"business_id\": \"{{business_id_a}}\",\n  \"product_id\": \"{{product_id_a}}\",\n  \"quantity\": 1000\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/sales",
+              "host": ["{{base_url}}"],
+              "path": ["sales"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Sale Details",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/sales/{{sale_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["sales", "{{sale_id}}"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/health",
+          "host": ["{{base_url}}"],
+          "path": ["health"]
+        }
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:3000",
+      "type": "string"
+    },
+    {
+      "key": "business_id_a",
+      "value": "b0000001-0000-0000-0000-000000000001",
+      "type": "string"
+    },
+    {
+      "key": "business_id_b",
+      "value": "b0000002-0000-0000-0000-000000000002",
+      "type": "string"
+    },
+    {
+      "key": "business_id_c",
+      "value": "b0000003-0000-0000-0000-000000000003",
+      "type": "string"
+    },
+    {
+      "key": "product_id_a",
+      "value": "p0000001-0000-0000-0000-000000000001",
+      "type": "string"
+    },
+    {
+      "key": "product_id_b",
+      "value": "p0000002-0000-0000-0000-000000000002",
+      "type": "string"
+    },
+    {
+      "key": "product_id_c",
+      "value": "p0000003-0000-0000-0000-000000000003",
+      "type": "string"
+    },
+    {
+      "key": "sale_id",
+      "value": "",
+      "type": "string"
+    }
+  ]
+}
